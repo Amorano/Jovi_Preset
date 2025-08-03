@@ -1,4 +1,16 @@
-/**/
+/*
+
+have an actual "default" such that it overrides the nodes "defaults"
+* so be able to PICK a preset as the DEFAULT for the node on "create"
+
+trash button, and rename feature into sidebar
+being able to edit the preset? somehow? outside of the node?
+import/export of presets, single, or the entire node's presets
+
+a node that lets you apply a preset? for another node?
+
+
+*/
 
 import { app } from "../../scripts/app.js";
 import { $el } from "../../scripts/ui.js";
@@ -295,7 +307,7 @@ app.registerExtension({
         const getExtraMenuOptions = nodeType.prototype.getExtraMenuOptions;
         nodeType.prototype.getExtraMenuOptions = function (canvas, options) {
             const me = getExtraMenuOptions?.apply(this, arguments);
-            if (this.widgets === undefined || this.widgets.length == 0) {
+            if (this.presetManager === undefined) {
                 return me;
             }
 
@@ -332,9 +344,6 @@ app.registerExtension({
                 }
             }];
 
-            if (this.presetManager === undefined) {
-                return me;
-            }
             for (const presetName of Object.keys(this.presetManager.presets)) {
                 const presetObject = {
                     content: presetName,
@@ -357,6 +366,7 @@ app.registerExtension({
                 };
                 presetList.push(presetObject);
             }
+
             options.push({
                 content: "Presets",
                 submenu: {
